@@ -1,0 +1,399 @@
+/* ==========================================================================
+   1. Design System & Global Root Variables
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Ensures clicking navbar jumps smoothly to sections */
+  background-color: #0b0f19; /* Deep space dark canvas background */
+}
+
+:root {
+  --bg-main: #0b0f19;
+  --bg-card: #111827;        /* Distinct, slightly lighter charcoal container fill */
+  --accent-neon: #3b82f6;    /* Vibrant neon-blue indicator light */
+  --accent-glow: rgba(59, 130, 246, 0.15);
+  --text-primary: #f3f4f6;   /* Crisp near-white high readability text */
+  --text-muted: #9ca3af;     /* Cool secondary slate grey text */
+  --border-subtle: #1f2937;  /* Clean separation boundaries */
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding-bottom: 60px;
+}
+
+/* Limit content stretching on giant displays */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   2. Premium Fixed Navbar Construction (Flexbox Application)
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between; /* Pushes Logo to left, Links to right */
+  align-items: center;
+  background-color: rgba(11, 15, 25, 0.85);
+  backdrop-filter: blur(12px); /* Glassmorphism background blur effect */
+  padding: 16px 40px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-neon);
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px; /* Uniform horizontal space between menu links */
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  position: relative;
+  padding: 4px 0;
+}
+
+/* Hover slider underline line effect underneath links */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-neon);
+  transition: var(--transition-smooth);
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   3. Hero Showcase Component
+   ========================================================================== */
+.hero-section {
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 0 40px 0;
+}
+
+.welcome-tag {
+  color: var(--accent-neon);
+  font-family: monospace;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.hero-title span {
+  background: linear-gradient(to right, #3b82f6, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* Makes text assume gradient color mask */
+}
+
+/* ==========================================================================
+   4. Reusable Section Layout Structures
+   ========================================================================== */
+.section-container {
+  margin-top: 80px;
+}
+
+header {
+  margin-bottom: 32px;
+}
+
+header h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+/* Clean bottom indicator marker accent */
+header h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background-color: var(--accent-neon);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   5. About Flex Area Details
+   ========================================================================== */
+.about-flex {
+  display: flex;
+  flex-direction: column; /* Stacks vertically on mobile by default */
+  gap: 32px;
+  align-items: center;
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+}
+
+.profile-frame {
+  position: relative;
+}
+
+/* Luminous circular backdrop glow for photo frame */
+.profile-frame::before {
+  content: '';
+  position: absolute;
+  top: -4px; left: -4px; right: -4px; bottom: -4px;
+  background: linear-gradient(45deg, var(--accent-neon), #1d4ed8);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.profile-img {
+  display: block;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+  border: 4px solid var(--bg-card);
+}
+
+.about-text p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   6. Projects Intelligent Flex Grid Layout
+   ========================================================================== */
+.projects-flex-grid {
+  display: flex;
+  flex-wrap: wrap; /* Allows auto wrapping to secondary rows on compact displays */
+  gap: 20px;
+}
+
+.project-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 28px;
+  border-radius: 12px;
+  /* Flex instruction baseline layout size calculation rules */
+  flex: 1 1 calc(100% - 20px); /* 1 Card per row default on Mobile viewports */
+  transition: var(--transition-smooth);
+}
+
+.project-card h3 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.project-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Lift on hover with luminous glow styling properties */
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-neon);
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.12);
+}
+
+.highlight-card {
+  border-left: 3px solid var(--accent-neon);
+}
+
+/* ==========================================================================
+   7. Skills Flex Row Area Setup
+   ========================================================================== */
+.skills-flex-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.skills-flex-layout li {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 16px 24px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column; /* Vertical stacking structural behavior on small views */
+}
+
+.skills-flex-layout li b {
+  font-size: 1rem;
+  color: var(--accent-neon);
+  font-weight: 600;
+  margin-bottom: 4px;
+  min-width: 220px;
+}
+
+.skills-flex-layout li span {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   8. Contact Framework Buttons Section
+   ========================================================================== */
+.contact-flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.social-btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 28px;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+  flex: 1 1 auto; /* Fill width evenly across screen configurations */
+  text-align: center;
+}
+
+.btn-linkedin {
+  background-color: rgba(10, 102, 194, 0.1);
+  color: #0a66c2;
+  border: 1px solid rgba(10, 102, 194, 0.3);
+}
+.btn-linkedin:hover {
+  background-color: #0a66c2;
+  color: var(--text-primary);
+  box-shadow: 0 4px 20px rgba(10, 102, 194, 0.3);
+}
+
+.btn-github {
+  background-color: rgba(240, 246, 252, 0.05);
+  color: #f0f6fc;
+  border: 1px solid rgba(240, 246, 252, 0.15);
+}
+.btn-github:hover {
+  background-color: #f0f6fc;
+  color: #0b0f19;
+  box-shadow: 0 4px 20px rgba(240, 246, 252, 0.2);
+}
+
+.btn-leetcode {
+  background-color: rgba(255, 161, 22, 0.1);
+  color: #ffa116;
+  border: 1px solid rgba(255, 161, 22, 0.3);
+}
+.btn-leetcode:hover {
+  background-color: #ffa116;
+  color: #0b0f19;
+  box-shadow: 0 4px 20px rgba(255, 161, 22, 0.3);
+}
+
+.email-display b {
+  font-family: monospace;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   9. Media Query Logic Transitions (Desktop Adaptation Framework)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .navbar {
+    padding: 20px 80px;
+  }
+
+  .hero-section {
+    padding: 140px 0 60px 0;
+  }
+
+  .hero-title {
+    font-size: 3.8rem;
+  }
+
+  /* Split about panel horizontally into 2 equal segments */
+  .about-flex {
+    flex-direction: row;
+    padding: 40px;
+    align-items: flex-start;
+  }
+
+  .profile-img {
+    width: 160px;
+    height: 160px;
+  }
+
+  /* Automatically scale grid blocks cleanly: 2 project cards per line */
+  .project-card {
+    flex: 1 1 calc(50% - 10px);
+  }
+
+  /* Make the 5th project extend completely across the layout width */
+  .project-card.highlight-card {
+    flex: 1 1 100%;
+  }
+
+  /* Align technical capability sets onto singular dynamic data rows */
+  .skills-flex-layout li {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .skills-flex-layout li b {
+    margin-bottom: 0;
+  }
+
+  .social-btn {
+    flex: 0 1 auto; /* Stop stretching completely across desktop panels */
+  }
+}
